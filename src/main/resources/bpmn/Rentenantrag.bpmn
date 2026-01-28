@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_0savrd1" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.42.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.24.0">
+  <bpmn:collaboration id="Collaboration_1agvvvl">
+    <bpmn:participant id="Participant_0qlkojz" name="Rentenantrag Verarbeitung" processRef="RentenantragVerarbeitung" />
+  </bpmn:collaboration>
+  <bpmn:process id="RentenantragVerarbeitung" isExecutable="true" camunda:historyTimeToLive="90">
+    <bpmn:startEvent id="StartEvent_1">
+      <bpmn:outgoing>Flow_0p8ue0d</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:endEvent id="Event_0rfc1gu">
+      <bpmn:incoming>Flow_0zz4yws</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="Task_EingangsdatenPruefen" name="Eingangsdaten Pruefen" camunda:delegateExpression="${eingangsdatenPruefenTask}">
+      <bpmn:incoming>Flow_0p8ue0d</bpmn:incoming>
+      <bpmn:outgoing>Flow_0zz4yws</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="Flow_0p8ue0d" sourceRef="StartEvent_1" targetRef="Task_EingangsdatenPruefen" />
+    <bpmn:sequenceFlow id="Flow_0zz4yws" sourceRef="Task_EingangsdatenPruefen" targetRef="Event_0rfc1gu" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_1agvvvl">
+      <bpmndi:BPMNShape id="Participant_0qlkojz_di" bpmnElement="Participant_0qlkojz" isHorizontal="true">
+        <dc:Bounds x="160" y="80" width="420" height="250" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="StartEvent_1_di" bpmnElement="StartEvent_1">
+        <dc:Bounds x="220" y="180" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0rfc1gu_di" bpmnElement="Event_0rfc1gu">
+        <dc:Bounds x="460" y="180" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0hbw0du_di" bpmnElement="Task_EingangsdatenPruefen">
+        <dc:Bounds x="308" y="158" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_0p8ue0d_di" bpmnElement="Flow_0p8ue0d">
+        <di:waypoint x="256" y="198" />
+        <di:waypoint x="308" y="198" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0zz4yws_di" bpmnElement="Flow_0zz4yws">
+        <di:waypoint x="408" y="198" />
+        <di:waypoint x="460" y="198" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

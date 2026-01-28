@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.4.xsd">
+
+    <changeSet id="1" author="adauer">
+        <createTable tableName="ANTRAG" schemaName="RAP_SERVICE">
+            <column name="ID" autoIncrement="true" type="bigint"/>
+            <column name="VERSION" type="bigint"/>
+            <column name="process_instance_id" type="varchar(40)"/>
+            <column name="vorgang_id" type="varchar(12)"/>
+            <column name="businesspartner_id" type="varchar(10)"/>
+        </createTable>
+<!--        <addForeignKeyConstraint baseTableName="ANTRAG" baseColumnNames="FORMULAR_ID"-->
+<!--                                 constraintName="FK_ANTRAG_ID"-->
+<!--                                 referencedTableName="FORMULAR"-->
+<!--                                 referencedColumnNames="ID"/>-->
+    </changeSet>
+</databaseChangeLog>
