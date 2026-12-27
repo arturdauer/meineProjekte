@@ -1,4 +1,4 @@
-name: Backend CI
+name: Backend CI/CD
 
 on:
   push:
@@ -27,5 +27,8 @@ jobs:
           distribution: 'temurin'
           cache: maven
 
-      - name: Build and Test with Maven Wrapper
+      - name: Build and Test
         run: chmod +x ./mvnw && ./mvnw -B clean verify
+
+      - name: Build Docker Image
+        run: docker build -t migrationprozess-backend:latest .
