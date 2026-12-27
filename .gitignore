@@ -12,6 +12,7 @@ target/
 .settings
 .springBeans
 .sts4-cache
+baclup_pom.xml
 
 ### IntelliJ IDEA ###
 .idea
