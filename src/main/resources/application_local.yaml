@@ -1,0 +1,57 @@
+server:
+  port: 8400
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: migrationProzess
+  liquibase:
+    enabled: true
+    change-log: classpath:db/changelog/db.changelog-master.xml
+    default-schema: RAP_SERVICE
+
+  datasource:
+    business:
+      url: jdbc:postgresql://localhost:5433/luba?currentSchema=RAP_SERVICE
+      driver-class-name: org.postgresql.Driver
+      username: admin
+      password: admin
+      default-schema: RAP_SERVICE
+
+
+    camunda:
+      url: jdbc:postgresql://localhost:5433/luba_camunda?currentSchema=CAMUNDA_SERVICE
+      driver-class-name: org.postgresql.Driver
+      username: admin
+      password: admin
+      default-schema: CAMUNDA_SERVICE
+      jpa:
+        properties:
+          hibernate:
+            dialect: org.hibernate.dialect.PostgreSQLDialect
+            show_sql: false
+            hbm2ddl:
+              auto: none
+
+
+# Camunda Process Engine
+camunda:
+  bpm:
+    admin-user:
+      id: demo
+      password: demo
+    history-level: FULL
+    filter:
+      create: show all
+    default-serialization-format: application/json
+    database:
+      type: postgres
+#      table-prefix: CAMUNDA_SERVICE.
+      schema-update: false
+    job-execution:
+      core-pool-size: 10
+      deployment-aware: true
+      max-jobs-per-acquisition: 3
+      max-pool-size: 10
+      queue-capacity: 3

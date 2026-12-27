@@ -2,11 +2,8 @@ package de.dauer.migration.renten.antrag.repository.entity;
 
 import de.dauer.migration.renten.common.repository.BasisEntity;
 import de.dauer.migration.renten.common.repository.ProzessInformationEntity;
-import jakarta.persistence.AttributeOverride;
-import jakarta.persistence.Column;
-import jakarta.persistence.Embedded;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Table;
+
+import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Builder;

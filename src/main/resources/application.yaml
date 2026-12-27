@@ -1,5 +1,5 @@
 server:
-  port: 8400
+  port: 8080
   servlet:
     context-path: /api
 
@@ -10,44 +10,28 @@ spring:
     enabled: true
     change-log: classpath:db/changelog/db.changelog-master.xml
     default-schema: RAP_SERVICE
-#    nur bei Spring context
-#  session:
-#    jdbc:
-#      store-type: none
-#      initialize-schema: always
-  jpa:
-    properties:
-      hibernate:
-        jdbc:
-          lob:
-            non_contextual_creation: true
 
-datasource:
-  business:
-    url: jdbc:postgresql://localhost:5432/renten
-    driver-class-name: org.postgresql.Driver
-    username: admin
-    password: admin
-    jpa:
-      properties:
-        hibernate:
-          jdbc:
-            lob:
-              non_contextual_creation: true
-          default-schema: RAP_SERVICE
-          dialect: org.hibernate.dialect.DB2Dialect
-          driver-class-name: org.postgresql.Driver
-          show_sql: true
-          hbm2ddl:
-            auto:
+  datasource:
+    business:
+      url: jdbc:postgresql://postgres:5432/luba?currentSchema=RAP_SERVICE
+      driver-class-name: org.postgresql.Driver
+      username: admin
+      password: admin
+      default-schema: RAP_SERVICE
 
-  camunda:
-    url: jdbc:postgresql://localhost:5432/camunda_cg
-    driver-class-name: org.postgresql.Driver
-    default-schema: CAMUNDA_SERVICE
-    username: admin
-    password: admin
-
+    camunda:
+      url: jdbc:postgresql://postgres:5432/luba_camunda?currentSchema=CAMUNDA_SERVICE
+      driver-class-name: org.postgresql.Driver
+      username: admin
+      password: admin
+      default-schema: CAMUNDA_SERVICE
+      jpa:
+        properties:
+          hibernate:
+            dialect: org.hibernate.dialect.PostgreSQLDialect
+            show_sql: false
+            hbm2ddl:
+              auto: none
 
 # Camunda Process Engine
 camunda:

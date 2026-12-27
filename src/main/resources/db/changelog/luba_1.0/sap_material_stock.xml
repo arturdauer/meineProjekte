@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.4.xsd">
+
+    <changeSet id="1" author="dauer">
+
+        <sql>
+
+            CREATE SCHEMA IF NOT EXISTS RAP_SERVICE;
+
+            CREATE TABLE IF NOT EXISTS RAP_SERVICE.sap_materials (
+            material_id BIGSERIAL PRIMARY KEY,
+            matnr VARCHAR(40) NOT NULL UNIQUE,
+            maktx VARCHAR(255) NOT NULL,
+            mtart VARCHAR(20) NOT NULL,
+            matkl VARCHAR(20),
+            meins VARCHAR(10) NOT NULL,
+            brgew NUMERIC(15,3),
+            ntgew NUMERIC(15,3),
+            gewei VARCHAR(10),
+            ersda DATE DEFAULT CURRENT_DATE,
+            laeda DATE,
+            lvorm BOOLEAN DEFAULT FALSE,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            );
+
+            CREATE TABLE IF NOT EXISTS RAP_SERVICE.sap_material_stock (
+            stock_id BIGSERIAL PRIMARY KEY,
+            matnr VARCHAR(40) NOT NULL,
+            werks VARCHAR(10) NOT NULL,
+            lgort VARCHAR(10) NOT NULL,
+            labst NUMERIC(15,3) DEFAULT 0,
+            insme NUMERIC(15,3) DEFAULT 0,
+            speme NUMERIC(15,3) DEFAULT 0,
+            meins VARCHAR(10) NOT NULL,
+            updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+            CONSTRAINT unique_material_location
+            UNIQUE (matnr, werks, lgort),
+
+            CONSTRAINT fk_material_stock_material
+            FOREIGN KEY (matnr)
+            REFERENCES RAP_SERVICE.sap_materials(matnr)
+            ON DELETE CASCADE
+            );
+
+            CREATE INDEX IF NOT EXISTS idx_material_matnr
+            ON RAP_SERVICE.sap_materials(matnr);
+
+            CREATE INDEX IF NOT EXISTS idx_material_stock_matnr
+            ON RAP_SERVICE.sap_material_stock(matnr);
+
+            CREATE INDEX IF NOT EXISTS idx_material_stock_werks
+            ON RAP_SERVICE.sap_material_stock(werks);
+
+            CREATE INDEX IF NOT EXISTS idx_material_stock_lgort
+            ON RAP_SERVICE.sap_material_stock(lgort);
+
+        </sql>
+
+    </changeSet>
+
+</databaseChangeLog>

@@ -10,4 +10,6 @@ public record RentenantragDTO(
         String businesspartnerId,
         PersoneninformationDTO person,
         List<String> metainformation
-        ) implements Serializable {}
+        ) implements Serializable {
+    private static final long serialVersionUID = 5634L;
+}

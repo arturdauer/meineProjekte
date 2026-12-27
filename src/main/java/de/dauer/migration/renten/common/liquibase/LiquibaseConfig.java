@@ -26,13 +26,13 @@ public class LiquibaseConfig {
     @Value("${spring.liquibase.enabled:false}")
     private boolean liquibaseEnabled;
 
-    @Value("${spring.liquibase.default-schema}")
+    @Value("${spring.datasource.business.default-schema}")
     private String zpsDbSchema;
 
     @Value("${spring.liquibase.change-log}")
     private String zpsChangeLog;
 
-    @Value("${datasource.camunda.default-schema:#{null}}")
+    @Value("${spring.datasource.camunda.default-schema:#{null}}")
     private String camundaTablePrefix;
 
     /*

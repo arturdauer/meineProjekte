@@ -19,9 +19,10 @@ public class RentenantragServiceImpl implements RentenantragService {
 //    @Transactional( transactionManager = "antragTransactionManager")
     public Long legeAntragAn(RentenantragDTO rentenantrag) {
         AntragEntity antrag = AntragEntity.builder()
-                .vorgangId("VA00001")
+                .vorgangId("VA010001")
+                .businesspartnerId(rentenantrag.businesspartnerId())
                 .camundaInformation(ProzessInformationEntity.builder()
-                        .processInstanceId("000-111")
+                        .processInstanceId("rentenantrag")
                         .build())
                 .build();
 

@@ -13,7 +13,7 @@ import java.sql.Statement;
 @Component
 public class SchemaInitializer implements BeanPostProcessor {
 
-    @Value("${spring.liquibase.default-schema}")
+    @Value("${spring.datasource.business.default-schema}")
     private String schemaName;
 
     @Override
@@ -23,7 +23,7 @@ public class SchemaInitializer implements BeanPostProcessor {
             try {
                 Connection conn = dataSource.getConnection();
                 Statement statement = conn.createStatement();
-                if (beanName.equals("antragDataSource")) {
+                if (beanName.equals("businessDataSource")) {
                     statement.execute(String.format("CREATE SCHEMA IF NOT EXISTS %s", schemaName));
                 } else  {
                     statement.execute(String.format("CREATE SCHEMA IF NOT EXISTS %s", "CAMUNDA_SERVICE"));

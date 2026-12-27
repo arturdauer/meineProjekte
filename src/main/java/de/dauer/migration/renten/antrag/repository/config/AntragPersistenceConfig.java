@@ -17,61 +17,48 @@ import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
 import org.springframework.transaction.PlatformTransactionManager;
 
 import javax.sql.DataSource;
-import java.util.HashMap;
-import java.util.Map;
-import org.springframework.core.env.Environment;
 
 @Configuration(proxyBeanMethods = true)
 @EnableJpaRepositories(
-        basePackages = "de.dauer.migration.renten.antrag",
-        entityManagerFactoryRef = "antragEntityManagerFactory",
-        transactionManagerRef = "antragTransactionManager"
+        basePackages = {"de.dauer.migration.renten.antrag", "de.dauer.migration.renten.luba"},
+        entityManagerFactoryRef = "businessEntityManagerFactory",
+        transactionManagerRef = "businessTransactionManager"
 )
 public class AntragPersistenceConfig {
 
-    @Inject
-    private Environment env;
 
-    @Bean("antragDatasourceProperties")
+    @Bean
     @Primary
-    @ConfigurationProperties(prefix = "datasource.business")
-    public DataSourceProperties dataSourceAntragProperties() {
+    @ConfigurationProperties("spring.datasource.business")
+    public DataSourceProperties businessDataSourceProperties() {
         return new DataSourceProperties();
     }
 
+    @Bean
     @Primary
-    @Bean(name = "antragDataSource")
-    public DataSource antragDataSource(final @Qualifier(
-            "antragDatasourceProperties") DataSourceProperties dataSourceProperties) {
-        return dataSourceProperties.initializeDataSourceBuilder().build();
+    public DataSource businessDataSource(
+            @Qualifier("businessDataSourceProperties") DataSourceProperties props) {
+        return props.initializeDataSourceBuilder().build();
     }
 
-
+    @Bean
     @Primary
-    @Bean("antragEntityManagerFactory")
-    public LocalContainerEntityManagerFactoryBean antragEntityManagerFactory(EntityManagerFactoryBuilder builder,
-                                                                             @Qualifier("antragDataSource") DataSource dataSource) {
-        Map<String, Object> properties = new HashMap<>();
-        properties.put("hibernate.dialect", env.getProperty("datasource.business.jpa.properties.hibernate.dialect"));
-        properties.put(JdbcSettings.SHOW_SQL, env.getProperty("datasource.business.jpa.properties.hibernate.show_sql", "false"));
-        properties.put(SchemaToolingSettings.HBM2DDL_AUTO, env.getProperty("datasource.business.jpa.properties.hibernate.hbm2ddl.auto", "none"));
+    public LocalContainerEntityManagerFactoryBean businessEntityManagerFactory(
+            EntityManagerFactoryBuilder builder,
+            @Qualifier("businessDataSource") DataSource ds) {
 
         return builder
-                .dataSource(dataSource)
-                .properties(properties)
-                .packages("de.dauer.migration.renten.antrag.repository")
-                .persistenceUnit("antrag-persistenceUnit")
+                .dataSource(ds)
+                .packages("de.dauer.migration.renten.antrag",
+                        "de.dauer.migration.renten.luba")
+                .persistenceUnit("business")
                 .build();
     }
 
+    @Bean
     @Primary
-    @Bean("antragTransactionManager")
-    public PlatformTransactionManager antragTransactionManager(
-            @Qualifier("antragEntityManagerFactory")EntityManagerFactory factory
-    ) {
-        return new JpaTransactionManager(factory);
+    public PlatformTransactionManager businessTransactionManager(
+            @Qualifier("businessEntityManagerFactory") EntityManagerFactory emf) {
+        return new JpaTransactionManager(emf);
     }
-
-
-
 }

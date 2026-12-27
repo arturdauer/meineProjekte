@@ -1,0 +1,291 @@
+openapi: 3.0.3
+
+info:
+  title: SAP Material Service API
+  version: 1.0.0
+  description: API zur Verwaltung von Materialien und Lagerbeständen.
+
+servers:
+  - url: /api/v1
+
+paths:
+
+  /materials:
+    get:
+      summary: Get all materials
+      operationId: getMaterials
+      tags:
+        - Materials
+      responses:
+        '200':
+          description: List of materials
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Material'
+
+    post:
+      summary: Create material
+      operationId: createMaterial
+      tags:
+        - Materials
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateMaterialRequest'
+      responses:
+        '201':
+          description: Material created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Material'
+
+  /materials/{matnr}:
+    get:
+      summary: Get material by material number
+      operationId: getMaterial
+      tags:
+        - Materials
+      parameters:
+        - name: matnr
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Material found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Material'
+        '404':
+          description: Material not found
+
+  /material-stocks:
+    get:
+      summary: Get all material stocks
+      operationId: getMaterialStocks
+      tags:
+        - MaterialStock
+      parameters:
+        - name: matnr
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: werks
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: lgort
+          in: query
+          required: false
+          schema:
+            type: string
+
+      responses:
+        '200':
+          description: List of stock entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/MaterialStock'
+
+    post:
+      summary: Create material stock
+      operationId: createMaterialStock
+      tags:
+        - MaterialStock
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateMaterialStockRequest'
+      responses:
+        '201':
+          description: Stock created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MaterialStock'
+
+  /material-stocks/{stockId}:
+    get:
+      summary: Get stock by id
+      operationId: getMaterialStock
+      tags:
+        - MaterialStock
+      parameters:
+        - name: stockId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+
+      responses:
+        '200':
+          description: Stock found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MaterialStock'
+        '404':
+          description: Stock not found
+
+components:
+
+  schemas:
+
+    Material:
+      type: object
+      properties:
+        materialId:
+          type: integer
+          format: int64
+
+        matnr:
+          type: string
+
+        maktx:
+          type: string
+
+        mtart:
+          type: string
+
+        matkl:
+          type: string
+
+        meins:
+          type: string
+
+        brgew:
+          type: number
+          format: double
+
+        ntgew:
+          type: number
+          format: double
+
+        gewei:
+          type: string
+
+        ersda:
+          type: string
+          format: date
+
+        laeda:
+          type: string
+          format: date
+
+        lvorm:
+          type: boolean
+
+        createdAt:
+          type: string
+          format: date-time
+
+    CreateMaterialRequest:
+      type: object
+      required:
+        - matnr
+        - maktx
+        - mtart
+        - meins
+      properties:
+        matnr:
+          type: string
+        maktx:
+          type: string
+        mtart:
+          type: string
+        matkl:
+          type: string
+        meins:
+          type: string
+        brgew:
+          type: number
+        ntgew:
+          type: number
+        gewei:
+          type: string
+        laeda:
+          type: string
+          format: date
+        lvorm:
+          type: boolean
+
+    MaterialStock:
+      type: object
+      properties:
+
+        stockId:
+          type: integer
+          format: int64
+
+        matnr:
+          type: string
+
+        werks:
+          type: string
+
+        lgort:
+          type: string
+
+        labst:
+          type: number
+
+        insme:
+          type: number
+
+        speme:
+          type: number
+
+        meins:
+          type: string
+
+        updatedAt:
+          type: string
+          format: date-time
+
+    CreateMaterialStockRequest:
+      type: object
+      required:
+        - matnr
+        - werks
+        - lgort
+        - meins
+      properties:
+        matnr:
+          type: string
+
+        werks:
+          type: string
+
+        lgort:
+          type: string
+
+        labst:
+          type: number
+          default: 0
+
+        insme:
+          type: number
+          default: 0
+
+        speme:
+          type: number
+          default: 0
+
+        meins:
+          type: string

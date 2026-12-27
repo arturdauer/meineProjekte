@@ -1,0 +1,18 @@
+INSERT INTO rap_service.sap_materials
+(matnr, maktx, mtart, matkl, meins, brgew, ntgew, gewei, ersda)
+VALUES
+('MAT-100001', 'Laptop Dell Latitude', 'FERT', 'IT001', 'ST', 2.500, 2.100, 'KG', '2026-01-10'),
+
+('MAT-100002', 'Wireless Mouse', 'HAWA', 'IT002', 'ST', 0.200, 0.150, 'KG', '2026-01-12'),
+
+('MAT-100003', 'USB-C Cable', 'HAWA', 'IT002', 'ST', 0.100, 0.080, 'KG', '2026-01-15'),
+
+('MAT-100004', 'Monitor 27 Zoll', 'FERT', 'IT001', 'ST', 6.500, 5.800, 'KG', '2026-02-01'),
+
+('MAT-100005', 'Steel Screw M8', 'ROH', 'ME001', 'KG', 1.000, 1.000, 'KG', '2026-02-05'),
+
+('MAT-100006', 'Office Chair', 'FERT', 'OF001', 'ST', 15.000, 13.500, 'KG', '2026-02-10'),
+
+('MAT-100007', 'Keyboard', 'HAWA', 'IT002', 'ST', 0.800, 0.650, 'KG', '2026-02-15'),
+
+('MAT-100008', 'Packaging Box', 'VERP', 'PK001', 'ST', 0.300, 0.250, 'KG', '2026-02-20');
