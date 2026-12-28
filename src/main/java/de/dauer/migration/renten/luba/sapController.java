@@ -33,19 +33,21 @@ public class sapController {
     @GetMapping("/material/{id}")
     public ResponseEntity<?> getMaterial(@PathVariable Integer id,
                                          @RequestHeader HttpHeaders headers) {
-
-        String authorization = headers.getFirst("Authorization");
-        if (authorization == null || authorization.isBlank()) {
-            return ResponseEntity.status(487).body("Credentianals Incorrect");
-        }
-
-        if (!isCallAllowed(authorization)) {
-            return ResponseEntity.status(487).body("Credentianals Incorrect");
-        }
-
-        MaterialEntity material = materialRepository.findByMaterialId(id).get();
-        final Material materialRes = mapper.toDto(material);
-        return ResponseEntity.accepted().body(materialRes);
+                return ResponseEntity.accepted().body("DU HAST EE GESCHAFFT CI CD zu bauen");
+//
+//
+//        String authorization = headers.getFirst("Authorization");
+//        if (authorization == null || authorization.isBlank()) {
+//            return ResponseEntity.status(487).body("Credentianals Incorrect");
+//        }
+//
+//        if (!isCallAllowed(authorization)) {
+//            return ResponseEntity.status(487).body("Credentianals Incorrect");
+//        }
+//
+//        MaterialEntity material = materialRepository.findByMaterialId(id).get();
+//        final Material materialRes = mapper.toDto(material);
+//        return ResponseEntity.accepted().body(materialRes);
     }
 
     boolean isCallAllowed(String authorization) {
