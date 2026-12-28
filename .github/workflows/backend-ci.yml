@@ -69,7 +69,7 @@ jobs:
         with:
           host: ${{ secrets.IONOS_HOST }}
           username: ${{ secrets.IONOS_USER }}
-          password: ${{ secrets.IONOS_SSH_KEY }}
+          password: ${{ secrets.IONOS_PASSWORD  }}
           script: |
             set -e
             cd /opt/dev/images/dauer-digital
