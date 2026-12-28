@@ -56,3 +56,23 @@ jobs:
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           provenance: false
+
+  deploy:
+    name: Deploy to IONOS
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy migrationprozess via SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.IONOS_HOST }}
+          username: ${{ secrets.IONOS_USER }}
+          password: ${{ secrets.IONOS_SSH_KEY }}
+          script: |
+            set -e
+            cd /opt/dev/images/dauer-digital
+            docker compose pull migrationprozess
+            docker compose up -d --no-deps migrationprozess
+            docker compose ps
